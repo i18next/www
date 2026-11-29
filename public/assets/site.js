@@ -3,10 +3,14 @@
   var root = document.documentElement;
   try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
 
-  // Docs sidebar: open on wide screens, folded on phones
+  // Docs sidebar: open on wide screens, folded on phones. Wider than 860 px the
+  // summary is hidden, so a menu folded on a narrow screen opens again.
   document.addEventListener('DOMContentLoaded', function () {
     var d = document.querySelector('.sidebar details');
-    if (d && matchMedia('(max-width: 860px)').matches) d.open = false;
+    if (!d) return;
+    var narrow = matchMedia('(max-width: 860px)');
+    if (narrow.matches) d.open = false;
+    narrow.addEventListener('change', function () { if (!narrow.matches) d.open = true; });
   });
 
   document.addEventListener('click', function (e) {
