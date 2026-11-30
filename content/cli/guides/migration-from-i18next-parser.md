@@ -16,6 +16,14 @@ This will:
 - Preserve custom settings where possible
 - Create a new `i18next.config.ts` file
 
+Carried over (since i18next-cli 1.96.0, earlier versions dropped several of these): `locales`, `input`, `output`, `defaultNamespace`, `keySeparator`, `namespaceSeparator`, `contextSeparator`, `pluralSeparator` (`false` becomes `disablePlurals: true`), `indentation`, `keepRemoved` (as `removeUnusedKeys: false`), the key order (`sort: false` unless the parser config sorted), and the lexers' `functions`, `componentFunctions` and `namespaceFunctions`, next to `t`, `Trans` and `useTranslation`.
+
+Not carried over, with a warning where it matters:
+- a `keepRemoved` pattern list: convert it to `extract.preservePatterns` by hand (globs with `*`, not regexes)
+- `_old` catalogs (`createOldCatalogs`): move existing `_old` files out of the output folder
+- `failOnUpdate`: use `extract --ci` instead
+- `customValueTemplate`, `resetDefaultValueLocale`, a function `defaultValue`, `lineEnding`, `yamlOptions`, `failOnWarnings`, and the HTML and Handlebars lexers
+
 i18next-cli needs Node.js 22 or newer (i18next-parser also ran on Node.js 18 and 20), so a CI image may need a newer runtime.
 
 {% hint style="warning" %}

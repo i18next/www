@@ -4,7 +4,7 @@ description: "See how complete each language is; a missing translation makes it 
 
 # status [locale]
 
-Displays a health check of your project's translation status. Can run without a config file. Exits with a non-zero status code when translations are missing.
+Displays a health check of your project's translation status. Can run without a config file. Exits with a non-zero status code when translations are missing. With a locale (`status de`) or `--namespace`, the exit code follows only that locale or namespace, like the report. A locale that is not in `locales`, a namespace that no key in the code uses (including one in `ignoreNamespaces` or with every key in `status.ignoreKeys`) and a translation file that cannot be parsed also exit non-zero, so a typo in a CI step fails instead of passing (since 1.96.0).
 
 The primary language is checked too: any key used in your code but absent from the primary language's translation files (a typo, or `extract` was never run) is reported and causes a non-zero exit code. Empty-string placeholders written by `extract` are considered present and do not fail the check. Running `npx i18next-cli status <primaryLanguage>` shows the absent keys in detail.
 

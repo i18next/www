@@ -1,19 +1,19 @@
 {
-  "asOf": "2026-11-20",
+  "asOf": "2026-11-30",
   "downloads": {
-    "count": 37082190,
-    "start": "2026-11-13",
-    "end": "2026-11-19"
+    "count": 35444262,
+    "start": "2026-11-23",
+    "end": "2026-11-29"
   },
   "i18next": {
-    "latest": "27.2.2",
-    "released": "2026-11-19"
+    "latest": "27.2.10",
+    "released": "2026-11-27"
   },
   "advisories": {
     "lastYear": 3,
     "fixed": 3
   },
   "cli": {
-    "version": "1.93.0"
+    "version": "1.96.0"
   }
 }

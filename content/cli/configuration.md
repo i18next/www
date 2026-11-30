@@ -63,7 +63,7 @@ Only `locales`, `extract.input` and `extract.output` are required. In `i18next.c
 * `indentation` (default `2`): spaces, or a string.
 * `primaryLanguage` (default: the first of `locales`) and `secondaryLanguages` (default: all others).
 * `omitMissingKeys` (default `false`): the languages (or `true` for all secondary ones) that get no empty placeholder for a new key, so i18next falls back to `fallbackLng` at run time. Existing translations stay, unused keys still go, and `status` still counts the missing ones; empty strings already in these files stay until you remove them.
-* `defaultValue` (default `''`): the value of a missing key in secondary languages, or a function `(key, namespace, language, value) => string`, for example ``(key) => `TODO: translate ${key}` ``.
+* `defaultValue` (default `''`): the value of a missing key in secondary languages, and in the primary language for a key without a default of its own (a natural-language key with `--sync-primary`), or a function `(key, namespace, language, value) => string`, for example ``(key) => `TODO: translate ${key}` ``.
 * `removeUnusedKeys` (default `true`): removes the keys the code no longer uses.
 * `ignoreNamespaces` (no default): namespaces that `extract`, `status` and `sync` leave alone, with `*` as a wildcard (`'dev.*'`), for example namespaces shared in a monorepo. Such a namespace still serves as `fallbackNS`: it is read, never written.
 * `extractFromComments` (default `true`): also reads `t()` and `Trans` in code comments.
@@ -81,10 +81,10 @@ Only `locales`, `extract.input` and `extract.output` are required. In `i18next.c
 
 ### lint
 
-* `acceptedAttributes` (default: `recommendedAcceptedAttributes`): only these JSX attributes are checked; an object sets them per element.
+* `acceptedAttributes` (default: `recommendedAcceptedAttributes`): only these JSX attributes are checked. A name with `*` is a pattern matched against the name as written (`'*Label'` matches `applyButtonLabel`, `'*Text'` does not match `context`); a name without `*` matches in any case (patterns since 1.96.0). An object sets them per element (without patterns).
 * `acceptedTags` (default: `recommendedAcceptedTags`): only these tags are checked, before `ignoredTags`; `'all'` checks every tag, your components included.
 * `ignoredTags` (no default): tags whose content is not checked.
-* `ignoredAttributes` (no default): attributes that are not checked. Only used with `acceptedAttributes: []`, which checks every attribute except these and the built-in technical ones (`className`, `href`, `data-testid`, ...).
+* `ignoredAttributes` (no default): attributes that are not checked, with `*` patterns as in `acceptedAttributes` (`'data-*'`). Only used with `acceptedAttributes: []`, which checks every attribute except these and the built-in technical ones (`className`, `href`, `data-testid`, ...).
 * `ignore` (no default): files to leave out, besides those of `extract.ignore`.
 * `checkInterpolationParams` (default `true`): reports `t()` calls whose values do not match the placeholders.
 * `defaultVariables` (no default): the variables `interpolation.defaultVariables` fills in, so they are not reported as missing (`'user'` covers `{{user.name}}`).
