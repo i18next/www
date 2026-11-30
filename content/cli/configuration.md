@@ -75,15 +75,16 @@ Only `locales`, `extract.input` and `extract.output` are required. In `i18next.c
 * `interpolationPrefix` (default `'{{'`) and `interpolationSuffix` (default `'}}'`).
 * `messageFormat` (default `'i18next'`): `'icu'` or `'mf2'` for i18next-icu or i18next-mf2; see [ICU and MF2 messages](guides/icu-and-mf2.md).
 * `instrumentScorer` (no default): your own confidence score for `instrument`; see [Custom scorer hook](commands/instrument.md#custom-scorer-hook).
-* `acceptedAttributes`, `acceptedTags`, `ignoredAttributes`, `ignoredTags`: as under `lint`, for both `instrument` and `lint`; see [Translatable attributes per element](#translatable-attributes-per-element).
+* `acceptedAttributes`, `acceptedTags`, `ignoredAttributes`, `ignoredTags`: as under `lint`, used when `lint` does not set them. `instrument` reads only `ignoredTags` and the object form of `acceptedAttributes`; see [Translatable attributes per element](#translatable-attributes-per-element).
 * `warnOnConflicts` (default `false`): `'warn'` or `'error'` when the same key is extracted with different default values.
 * `warnOnAmbiguousTypes` (default `false`): `'warn'` or `'error'` when the extractor has to guess which of several declarations of a type, enum or constant a dynamic key means.
 
 ### lint
 
-* `acceptedAttributes` (no default): only these JSX attributes are checked, before `ignoredAttributes`; an object sets them per element.
-* `acceptedTags` (no default): only these tags are checked, before `ignoredTags`; `'all'` checks every tag, your components included.
-* `ignoredAttributes` and `ignoredTags` (no default): attributes and tags whose content is not checked.
+* `acceptedAttributes` (default: `recommendedAcceptedAttributes`): only these JSX attributes are checked; an object sets them per element.
+* `acceptedTags` (default: `recommendedAcceptedTags`): only these tags are checked, before `ignoredTags`; `'all'` checks every tag, your components included.
+* `ignoredTags` (no default): tags whose content is not checked.
+* `ignoredAttributes` (no default): attributes that are not checked. Only used with `acceptedAttributes: []`, which checks every attribute except these and the built-in technical ones (`className`, `href`, `data-testid`, ...).
 * `ignore` (no default): files to leave out, besides those of `extract.ignore`.
 * `checkInterpolationParams` (default `true`): reports `t()` calls whose values do not match the placeholders.
 * `defaultVariables` (no default): the variables `interpolation.defaultVariables` fills in, so they are not reported as missing (`'user'` covers `{{user.name}}`).
