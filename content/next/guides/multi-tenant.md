@@ -6,6 +6,12 @@ description: "Give each tenant its own i18next instance when the translations de
 
 On the server, next-i18next keeps one i18next instance per process (see [Server-side caching](backends.md#server-side-caching)): translations are loaded once and reused for every request. When they depend on the request (a tenant per host, a header your translation API needs), each tenant needs its own instance.
 
+What your translation API returns for a tenant: the default translations all tenants share, with that tenant's own changes laid over them in the same languages, not the tenant as a language of its own (`en-x-tenant1`).
+
+{% locize %}
+Locize, the translation management service of the people who maintain i18next, has this built in as [tenants](https://www.locize.com/docs/multi-tenant): each tenant inherits the project's translations, holds only its own changes and is delivered, merged, under its own project ID.
+{% endlocize %}
+
 ## App Router
 
 Create one server i18next per tenant with `createServerI18next` and keep it for later requests. Only accept tenants you know: the `Host` header comes from the client, and a new instance per unknown value would grow without end.

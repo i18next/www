@@ -79,3 +79,7 @@ Translations are often longer than English: don't size buttons and labels to the
 ## 9. Keep the files in sync
 
 Run `extract` after each change and `status` in CI ([Extracting translations](../how-to/extracting-translations.md)).
+
+## 10. A customer is not a language
+
+When texts differ per customer, tenant or brand (a white-label product), keep one set of default texts and lay each customer's changes over it, only the keys that differ, in the same languages. Don't add a language per customer (`en-x-customer1`): it multiplies the languages, `status` reports each one as incomplete, and the customer ends up in the `lang` attribute, URLs and the language switcher. Merge the customer's texts over a copy of the defaults where you load them, or add them with [`addResourceBundle`](../overview/api.md#addresourcebundle) (deep and overwrite) after each load, as a reload brings the defaults back. On a server, use one instance per customer, each with its own copy of the defaults (for Next.js: [Multi-tenant setups](/next/guides/multi-tenant)).
