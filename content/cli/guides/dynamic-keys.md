@@ -21,7 +21,10 @@ KEYS.map((k) => t(`item.${k}`))       // -> item.a + item.b
 const MAP = { ok: 'result.ok', err: 'result.err' } as const
 t(MAP[someCondition ? 'ok' : 'err'])  // -> result.ok + result.err
 
-// Helper-function return types and `satisfies`-constrained values
+// Helper-function return types and `satisfies`-constrained values:
+const getStatus = (): Status => fetchStatus()
+t(`status.${getStatus()}`)                   // -> status.active + status.inactive
+t(`plan.${plan satisfies 'free' | 'pro'}`)   // -> plan.free + plan.pro
 ```
 
 Resolution is name-based across every scanned file, including through renaming
