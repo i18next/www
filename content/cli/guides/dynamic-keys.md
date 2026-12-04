@@ -67,6 +67,46 @@ their keys are extracted like your own.
 > If you do read from `node_modules`, `preservePatterns` keeps the already-translated
 > entries alive even when resolution stops producing them.
 
+The extractor reads the types written in your code. It is not the TypeScript
+compiler, so it does not infer the type of a value from where the value is used,
+with one exception: since 1.97.0, a callback in an object literal with a type
+annotation, `satisfies` or `as` gets its parameter types from that type, as in
+TypeScript. Generic types are read with the arguments you write, also when an
+argument is an object type (since 1.97.0 for an alias like `WithId<T>` below and
+for formik's `FormikProps<Values>`):
+
+```typescript
+interface Column<TData> { accessorFn?: (row: TData) => unknown }
+type Animal = { type: 'DUCK' } | { type: 'DOG' }
+
+const col: Column<Animal> = {
+  accessorFn: (row) => t(`animal.${row.type}`), // -> animal.DUCK + animal.DOG
+}
+// the same with `{ … } satisfies Column<Animal>`, `{ … } as Column<Animal>`
+// and arrays, `Column<Animal>[]`
+
+type WithId<T> = T & { id: string }
+const label = (item: WithId<Animal>) => t(`animal.${item.type}`) // -> animal.DUCK + animal.DOG
+```
+
+The type has to be an interface or a type alias the scan reaches. From a library,
+such as `MRT_ColumnDef` from material-react-table, add its declaration file to
+`extract.input` (`'node_modules/material-react-table/dist/index.d.ts'`).
+
+In other cases write the type yourself (`(row: Animal) => …` or
+``t(`animal.${(row as Animal).type}`)``):
+
+- callbacks typed through a generic function (`createMRTColumnHelper<Animal>().accessor(...)`),
+  through an interface's `extends`, or in an object nested in another
+  (`{ columns: [{ accessorFn }] }`);
+- callbacks typed by a union or an intersection, such as TanStack Table's `ColumnDef<Animal>`;
+- a render prop typed by its component: `<Formik>{(props: FormikProps<Values>) => …}</Formik>`;
+- a value whose type TypeScript works out from a generic function's arguments:
+  `const item = withId(animal)` needs `const item: WithId<Animal> = withId(animal)`.
+
+`useMemo<Column<Animal>[]>(() => [...])` is not read, but
+`useMemo(() => [...] satisfies Column<Animal>[], [])` works.
+
 Only keys that are **truly runtime-dynamic** (e.g. built from API data) cannot
 be statically resolved by any tool. For those, use `preservePatterns` to keep
 the existing entries in your translation files:
