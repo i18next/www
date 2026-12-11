@@ -24,7 +24,7 @@ Not carried over, with a warning where it matters:
 - `failOnUpdate`: use `extract --ci` instead
 - `customValueTemplate`, `resetDefaultValueLocale`, a function `defaultValue`, `lineEnding`, `yamlOptions`, `failOnWarnings`, and the HTML and Handlebars lexers
 
-i18next-parser used the namespace of `withTranslation('ns')` and `<Translation ns="ns">` as the default for the whole file. i18next-cli applies it, with the `keyPrefix`, only to the `t` they pass: the `t` prop of a component wrapped in the same file, and the parameter of the render function. Other `t()` calls in the file, and components wrapped in another file, go to the default namespace; give them `useTranslation('ns')` or an `ns` option. See [Supported patterns](../reference/supported-patterns.md).
+i18next-parser used the namespace of `withTranslation('ns')` and `<Translation ns="ns">` as the default for the whole file. i18next-cli applies it, with the `keyPrefix`, only to the `t` they pass (since i18next-cli 1.98.0, earlier versions ignored both): the `t` prop of a component wrapped in the same file, and the first parameter of the render function. Other `t()` calls in such a file, also in a helper or child component that gets this `t` passed on, go to the default namespace: name the namespace in the call (`t('ns:key')` or an `ns` option), type that `t` as `TFunction<'ns'>`, or use `useTranslation('ns')` there. See [Supported patterns](../reference/supported-patterns.md).
 
 i18next-cli needs Node.js 22 or newer (i18next-parser also ran on Node.js 18 and 20), so a CI image may need a newer runtime.
 

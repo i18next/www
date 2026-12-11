@@ -60,14 +60,16 @@ const { t } = useTranslation('namespace');
 const { t } = useTranslation(['ns1', 'ns2']);
 
 // withTranslation HOC: the t prop of the wrapped component
+// → orders.json: list.empty
 const Orders = ({ t }) => <p>{t('empty')}</p>;
 export default withTranslation('orders', { keyPrefix: 'list' })(Orders);
 
 // Translation render prop: the first parameter, whatever its name
+// → orders.json: list.empty
 <Translation ns="orders" keyPrefix="list">{(translate) => translate('empty')}</Translation>
 ```
 
-`withTranslation` and `<Translation>` imported from `react-i18next` or `next-i18next` set the namespace and `keyPrefix` of the `t` they pass, like `useTranslation`: `ns` can be a string, an array (its first entry is the default) or a constant. `withTranslation` applies to a component declared in the same file or written inline, also through `memo`, `forwardRef`, `connect(…)(…)` and `compose(…)`, and to its `t` prop only (`{ t }`, `props.t`, `this.props.t` and `t` destructured from them). A component wrapped in another file keeps the default namespace.
+`withTranslation` and `<Translation>` imported from `react-i18next` or `next-i18next` set the namespace and `keyPrefix` of the `t` they pass, like `useTranslation` (since 1.98.0). `ns` can be a string, an array (its first entry is the default) or a constant. `withTranslation` applies to a component declared in the same file or written inline, also through `memo`, `forwardRef`, `connect(…)(…)` and `compose(…)`, and only to its `t` prop: `({ t })`, also renamed, `props.t`, `this.props.t`, and `t` destructured from `props` or `this.props`. The `t()` calls of a component wrapped in another file, or of a child that gets `t` as a prop, go to the default namespace: type that `t` as `TFunction<'orders'>` or name the namespace in the call (`t('orders:empty')`). Don't list `Translation` in `transComponents`.
 
 ## Complex patterns
 
