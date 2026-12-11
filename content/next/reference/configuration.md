@@ -21,7 +21,7 @@ The options of `i18n.config.ts` for the App Router:
 * `resourceLoader` (no default): an async loader `(lng, ns) => Promise<object>`, used instead of `localePath`.
 * `basePath` (no default): the route-folder prefix the proxy handles, for example `'/app-router'` for `app/app-router/[lng]/…` in [mixed-router setups](../guides/mixed-routers.md). The `basePath` of `next.config` needs no setting here; the proxy handles it by itself.
 * `cookieName` (default `'i18next'`): the name of the language cookie.
-* `headerName` (default `'x-i18next-current-language'`): the header that passes the language to Server Components.
+* `headerName` (default `'x-i18next-current-language'`): the header that passes the language to Server Components. Since 16.5.3 `getT()` matches it against `supportedLngs` like the cookie: an unsupported value falls through to the cookie, then to `fallbackLng`.
 * `cookieMaxAge` (default `31536000`, one year): the lifetime of the cookie in seconds.
 * `persistCookie` (default `true`): whether the proxy writes the language cookie; `false` reads it but never writes it, for apps where another system owns the cookie.
 * `cookieOptions` (default `{}`): more cookie attributes (`domain`, `secure`, `sameSite`, `path`, `maxAge`), applied on top of `{ path: '/', maxAge: cookieMaxAge, sameSite: 'lax' }`.

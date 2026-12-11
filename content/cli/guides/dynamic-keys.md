@@ -92,20 +92,29 @@ const label = (item: WithId<Animal>) => t(`animal.${item.type}`) // -> animal.DU
 The type has to be an interface or a type alias the scan reaches. From a library,
 such as `MRT_ColumnDef` from material-react-table, add its declaration file to
 `extract.input` (`'node_modules/material-react-table/dist/index.d.ts'`).
+Since 1.98.0 the members an interface inherits through `extends` are read too, with
+the type arguments of the base, for the type and one level down (`row.original`,
+not `cell.row.original`). For material-react-table's
+``Cell: ({ row }) => t(`animal.${row.original.type}`)`` that needs TanStack Table's
+declarations as well, where `row.original` is declared:
+`'node_modules/@tanstack/table-core/build/lib/**/*.d.ts'`.
 
 In other cases write the type yourself (`(row: Animal) => …` or
 ``t(`animal.${(row as Animal).type}`)``):
 
 - callbacks typed through a generic function (`createMRTColumnHelper<Animal>().accessor(...)`),
-  through an interface's `extends`, or in an object nested in another
+  declared in a base interface (`extends`), or in an object nested in another
   (`{ columns: [{ accessorFn }] }`);
 - callbacks typed by a union or an intersection, such as TanStack Table's `ColumnDef<Animal>`;
 - a render prop typed by its component: `<Formik>{(props: FormikProps<Values>) => …}</Formik>`;
 - a value whose type TypeScript works out from a generic function's arguments:
   `const item = withId(animal)` needs `const item: WithId<Animal> = withId(animal)`.
 
-`useMemo<Column<Animal>[]>(() => [...])` is not read, but
-`useMemo(() => [...] satisfies Column<Animal>[], [])` works.
+Since 1.98.0 the type argument of `useMemo<T>(() => …)` (also `React.useMemo`) and
+`useState<T>(…)` types what they return, as an annotation does, so
+`useMemo<Column<Animal>[]>(() => [...], [])` works, and so does
+`const columns: Column<Animal>[] = useMemo(() => [...], [])`. Before 1.98.0, write
+`useMemo(() => [...] satisfies Column<Animal>[], [])`.
 
 Only keys that are **truly runtime-dynamic** (e.g. built from API data) cannot
 be statically resolved by any tool. For those, use `preservePatterns` to keep

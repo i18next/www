@@ -28,7 +28,7 @@ description: "Every export of next-i18next, by entry point, so you know what to 
 |---|---|
 | `initServerI18next(config)` | Initialize server config for `getT` from `next-i18next/server` (call once at module scope, before the first `getT()`); the alternative to `createServerI18next` |
 | `createServerI18next(config)` | Returns `{ getT, getResources, generateI18nStaticParams }` bound to `config`. No `initServerI18next` and no evaluation order to get right; see [Server module](../app-router/setup.md#5-server-module) |
-| `getT(ns?, options?)` | Get `{ t, i18n, lng }` for Server Components. Options: `{ lng?, keyPrefix? }` |
+| `getT(ns?, options?)` | Get `{ t, i18n, lng }` for Server Components. Options: `{ lng?, keyPrefix? }`. Since 16.5.3 `lng` and the language header are matched against `supportedLngs`: an unsupported `lng` gives `fallbackLng` |
 | `getResources(i18n, namespaces?, languages?)` | Extract loaded resources for client hydration. The shared instance preloads every supported language by default, so pass `languages` (e.g. `[lng, fallbackLng]`) to keep the serialized payload small. Include the fallback language, or keys missing from the current one have nothing to fall back to on the client |
 | `generateI18nStaticParams()` | Returns `[{ lng: 'en' }, { lng: 'de' }, ...]` for `generateStaticParams`, keyed by `localeParamName` (`generateI18nStaticParams<'locale'>()` narrows the type) |
 

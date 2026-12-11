@@ -88,6 +88,7 @@ Only `locales`, `extract.input` and `extract.output` are required. In `i18next.c
 * `ignore` (no default): files to leave out, besides those of `extract.ignore`.
 * `checkInterpolationParams` (default `true`): reports `t()` calls whose values do not match the placeholders.
 * `defaultVariables` (no default): the variables `interpolation.defaultVariables` fills in, so they are not reported as missing (`'user'` covers `{{user.name}}`).
+* `ignoredFunctions` (no default, since 1.98.0): functions of `extract.functions` whose calls are extracted but not linted, with the same names and patterns (`'mk'`, `'errors.*'`), such as a marker `mk('Invalid reference {{id}}.')` that gets its values later from `t(error.message, error.params)`; the concatenation checks skip them too.
 * `checkConcatenation` (default `'warn'`): strings concatenated with a translation. `'error'` fails the run, `'off'` turns it off.
 * `checkPunctuationConcatenation` (default `'off'`): punctuation glued onto a translation, such as `<Trans>Email</Trans>:`.
 * `checkTranslationPlaceholders` (default `'warn'`): compares the placeholders (`{{name}}`, `$t(key)`, `<0>`) of every language with the primary language.

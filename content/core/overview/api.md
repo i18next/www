@@ -342,6 +342,8 @@ Returns a Promise; use it (`await` or `.then()`). The callback is the older way 
 
 Loads additional languages not defined in init options (preload).
 
+It adds them to `preload`, so namespaces loaded later are loaded for them too, and reads only the languages it adds. Since 27.2.12 it keeps the 1000 most recent languages it added in `preload` (the languages given to `init()` stay): a language that left is added and loaded again the next time `loadLanguages()` gets it.
+
 ```javascript
 i18next.loadLanguages('de', (err) => { /* resources have been loaded */ });
 i18next.loadLanguages(['de', 'fr'], (err) => {
