@@ -58,7 +58,16 @@ The extractor correctly handles **cardinal and ordinal plurals** (`count`), as w
 // useTranslation hook
 const { t } = useTranslation('namespace');
 const { t } = useTranslation(['ns1', 'ns2']);
+
+// withTranslation HOC: the t prop of the wrapped component
+const Orders = ({ t }) => <p>{t('empty')}</p>;
+export default withTranslation('orders', { keyPrefix: 'list' })(Orders);
+
+// Translation render prop: the first parameter, whatever its name
+<Translation ns="orders" keyPrefix="list">{(translate) => translate('empty')}</Translation>
 ```
+
+`withTranslation` and `<Translation>` imported from `react-i18next` or `next-i18next` set the namespace and `keyPrefix` of the `t` they pass, like `useTranslation`: `ns` can be a string, an array (its first entry is the default) or a constant. `withTranslation` applies to a component declared in the same file or written inline, also through `memo`, `forwardRef`, `connect(…)(…)` and `compose(…)`, and to its `t` prop only (`{ t }`, `props.t`, `this.props.t` and `t` destructured from them). A component wrapped in another file keeps the default namespace.
 
 ## Complex patterns
 
