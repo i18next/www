@@ -91,8 +91,7 @@ The wizard then offers to **set up inlang** (default: no; `--inlang` answers yes
 `project.inlang/settings.json`, which points the
 [inlang i18next plugin](https://inlang.com/m/3i8bor92/plugin-inlang-i18next) at your translation files, and
 recommends the [Sherlock](https://inlang.com/m/r7kp499g/app-inlang-ideExtension) VS Code extension. inlang tools
-(Sherlock, the [Fink](https://fink.inlang.com) editor for translators, the
-[Paraglide](https://inlang.com/m/gerre34r/library-inlang-paraglideJs) compiler) then read and edit your i18next JSON
-files in place, so there is no second catalog to drift. An existing `settings.json` is never overwritten, and the
+(Sherlock, the [Fink](https://fink.inlang.com) editor for translators) then read and edit your i18next JSON files in
+place, so there is no second catalog to drift. An existing `settings.json` is never overwritten, and the
 plugin is pinned to `@inlang/plugin-i18next@6.2.1` (change the `modules` URL for newer releases); inlang tools add
 the other files of `project.inlang/` on first use.
