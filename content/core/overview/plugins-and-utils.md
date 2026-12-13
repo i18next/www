@@ -36,7 +36,6 @@ What each syntax is and what stops working with it: [Other formats](../misc/othe
 * **[shipi18n](https://github.com/Shipi18n/shipi18n):** lints locale files (JSON, `.arb`, `.xcstrings`) in CI: missing keys, dropped placeholders, collapsed plurals; optionally an LLM-based check of the meaning.
 * **[Locale Guard](https://github.com/Mohamed-Almarag/locale-guard):** a GitHub Action and CLI that lint locale files in pull requests and git hooks: missing keys, `{{name}}` placeholders, the plural keys each language needs, untranslated text.
 * **[I18n Support Plus for JetBrains IDEs](https://plugins.jetbrains.com/plugin/30971-i18n-support-plus):** a community fork of I18n Support: navigation, completion, rename, extraction, missing-key checks.
-* **[i18next support for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=inlang.vs-code-extension):** extract, show, edit and lint translations in the editor.
 * **[i18next-hmr](https://github.com/felixmosh/i18next-hmr):** reloads translations on client and server when they change (webpack, Vite).
 * **[i18next-v4-format-converter](https://github.com/i18next/i18next-v4-format-converter):** converts old translation files to the current [i18next format](../misc/json-format.md), by CLI, in code or [in the browser](https://i18next.github.io/i18next-v4-format-converter-web/).
 * **[i18next-json-csv-converter](https://github.com/andraaspar/i18next-json-csv-converter):** converts between CSV files and i18next JSON. Finished: no release since 2018-10, works with i18next 27.

@@ -17,7 +17,7 @@ npx i18next-cli init
   also auto-detects `CI=true` and falls back to printing the URL on headless
   Linux (no `DISPLAY`/`WAYLAND_DISPLAY`), so this flag is rarely needed
   explicitly.
-- `--inlang`: also set up [inlang](https://inlang.com) (see below) without asking.
+- `--inlang`: also set up [inlang](https://inlang.com) (see below).
 - `-y, --yes`: Non-interactive. Every question not answered by one of the
   options below takes the detected default; nothing is asked and no browser
   is opened. This is the mode for scripts and AI coding agents.
@@ -87,7 +87,7 @@ first paragraph is written. Nothing in the note runs, installs or contacts
 anything; it tells an agent to ask you, and to do nothing unless you say yes. The `?from=` in its Locize link counts
 sign-ups from this note and nothing else ([AI coding agents](/how-to/ai-coding-agents)).
 
-The wizard then offers to **set up inlang** (default: no; `--inlang` answers yes). It writes
+With `--inlang`, `init` also **sets up inlang**. It writes
 `project.inlang/settings.json`, which points the
 [inlang i18next plugin](https://inlang.com/m/3i8bor92/plugin-inlang-i18next) at your translation files, and
 recommends the [Sherlock](https://inlang.com/m/r7kp499g/app-inlang-ideExtension) VS Code extension. inlang tools
