@@ -165,7 +165,7 @@ For this call instead of the global setting ([Configuration options](configurati
 * `fallbackLng`: the fallback languages for this call; `false` means no fallback.
 * `keySeparator`: the character between the levels of a nested key; `false` for flat keys.
 * `nsSeparator`: the character between namespace and key; `false` turns namespace prefixes off.
-* `ignoreJSONStructure`: looks a key that is not found as a nested key up as a flat key (default `true`; not in the TypeScript types).
+* `ignoreJSONStructure`: looks a key that is not found as a nested key up as a flat key (default `true`; not in the TypeScript types). A key of more than 100 segments is looked up only as one whole flat key or as a nested path (since 27.2.13).
 
 For debugging:
 
@@ -450,7 +450,7 @@ Gets one value by the given key.
 Options:
 
 * `keySeparator` (default `'.'`): the character between the levels of a nested key; `false` for flat keys.
-* `ignoreJSONStructure` (default `true`): looks a key that is not found as a nested key up as a flat key.
+* `ignoreJSONStructure` (default `true`): looks a key that is not found as a nested key up as a flat key. A key of more than 100 segments is looked up only as one whole flat key or as a nested path (since 27.2.13).
 
 ### addResource
 

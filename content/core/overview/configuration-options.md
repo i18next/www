@@ -54,7 +54,7 @@ i18next.t('key'); // -> the value
 * `nsSeparator` (default `':'`): the character between namespace and key; `false` turns namespace prefixes off.
 * `pluralSeparator` (default `'_'`): the character before the plural suffix.
 * `contextSeparator` (default `'_'`): the character before the context suffix.
-* `ignoreJSONStructure` (default `true`): looks a key that is not found as a nested key up as a flat key.
+* `ignoreJSONStructure` (default `true`): looks a key that is not found as a nested key up as a flat key. A key of more than 100 segments is looked up only as one whole flat key or as a nested path (since 27.2.13).
 * `enableSelector` (default `false`): `t()` takes a selector function; `'optimize'` for very large resources, `'strict'` for a namespace in every path ([Selector API](../typescript/selector-api.md), [Typed keys](typescript.md#custom-type-options)).
 
 ## Translation defaults

@@ -10,6 +10,8 @@ By default i18next HTML-escapes every value it inserts into a text (`escapeValue
 
 Turn escaping off only where the output is not HTML or something else escapes it later, as React does. Otherwise escape any user input yourself before you pass it to `t()`.
 
+Before 27.2.13, `interpolation` options passed to one `t()` call could outlast it: when a value threw while it was inserted (an object that cannot become a string, from a JSON body for example), that call's `escapeValue: false` stayed on for later calls of the instance and its clones, and since 27.2.3 a nested `$t()` could end a call's `escapeValue: true` early ([GHSA-8wxj-2q28-5gvw](https://github.com/i18next/i18next/security/advisories/GHSA-8wxj-2q28-5gvw)). Update, or pass only strings and numbers from requests as values.
+
 ## Resolving syntax inside values
 
 By default a value is inserted as text: a value that contains `{{…}}` or `$t(…)` stays as it is (`skipOnVariables: true`). With `skipOnVariables: false`, i18next resolves that syntax too, so a value can pull in other keys with `$t(…)` and other values of the call with `{{…}}`. Set it only for values your own code sets; with user input, the input decides which texts are shown.
@@ -38,7 +40,7 @@ i18next.t('title', { userName: userInput })
 
 If `userInput` is `1", "lng": "xx`, the substituted options string becomes `{ "name": "1", "lng": "xx" }`: the injected `lng` sends the nested lookup to a language the attacker chose, and `t()` returns that language's `greeting` ("Hello 1" in it). With `{{userName}}` instead, the same input stays text: `t()` returns `Hello 1&quot;, &quot;lng&quot;: &quot;xx`, the input HTML-escaped. In combination with a translation that contains raw HTML this can escalate to DOM XSS when the output is rendered into the page.
 
-i18next logs a warning (at `warn` level, via the library's configured logger) when a translation uses `{{- var}}` inside a `$t()` options block, so you can spot it during development.
+With `debug: true`, i18next logs a warning (at `warn` level, via the library's configured logger) when a translation uses `{{- var}}` inside a `$t()` options block, so you can spot it during development.
 
 **Mitigation:** use `{{var}}` inside nesting options. Keep `{{- var}}` there for values your own code produces, like a formatter that returns the options, and never for user input.
 

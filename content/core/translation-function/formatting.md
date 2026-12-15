@@ -153,7 +153,7 @@ i18next.services.formatter.add('underscore', (value, lng, options) => {
 Add a custom format function **after** the `i18next.init()` call.
 {% endhint %}
 
-`addCached` builds the formatter once per language and options, for formats that are expensive to create:
+`addCached` builds the formatter once per language and options, for formats that are expensive to create. The value to format is not one of those options (since 27.2.13): read it from the argument of the function you return, not from `options`:
 
 ```javascript
 i18next.services.formatter.addCached('specialformat', (lng, options) => {
