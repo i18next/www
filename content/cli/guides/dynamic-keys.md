@@ -98,6 +98,10 @@ not `cell.row.original`). For material-react-table's
 ``Cell: ({ row }) => t(`animal.${row.original.type}`)`` that needs TanStack Table's
 declarations as well, where `row.original` is declared:
 `'node_modules/@tanstack/table-core/build/lib/**/*.d.ts'`.
+1.98.0 could hang on a generic interface with `extends` that has the name of a type it
+imports under another name from a file the scan does not reach
+(`interface TableProps<T> extends BaseProps { variant?: LibTableProps['variant'] }` next to
+`import type { TableProps as LibTableProps } from 'some-library'`); 1.99.0 no longer does.
 
 In other cases write the type yourself (`(row: Animal) => …` or
 ``t(`animal.${(row as Animal).type}`)``):
