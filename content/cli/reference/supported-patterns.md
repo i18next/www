@@ -71,6 +71,8 @@ export default withTranslation('orders', { keyPrefix: 'list' })(Orders);
 
 `withTranslation` and `<Translation>` imported from `react-i18next` or `next-i18next` set the namespace and `keyPrefix` of the `t` they pass, like `useTranslation` (since 1.98.0). `ns` can be a string, an array (its first entry is the default) or a constant. `withTranslation` applies to a component declared in the same file or written inline, also through `memo`, `forwardRef`, `connect(…)(…)` and `compose(…)`, and only to its `t` prop: `({ t })`, also renamed, `props.t`, `this.props.t`, and `t` destructured from `props` or `this.props`. The `t()` calls of a component wrapped in another file, or of a child that gets `t` as a prop, go to the default namespace: type that `t` as `TFunction<'orders'>` or name the namespace in the call (`t('orders:empty')`). Don't list `Translation` in `transComponents`.
 
+A `keyPrefix` in the options of one `t()` call replaces the one of the hook or `getFixedT`, and a literal `''` turns it off for that call: under `useTranslation('common', { keyPrefix: 'gridSetting' })`, `t('close', { keyPrefix: '' })` is extracted as `common:close` (since 1.99.1). A value the extractor cannot read, such as a variable, keeps the hook's prefix.
+
 ## Complex patterns
 
 ```javascript

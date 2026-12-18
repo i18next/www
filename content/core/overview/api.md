@@ -156,7 +156,7 @@ Explained on their own page:
 * `returnObjects`: returns the object or array under the key instead of a string ([Objects and arrays](../translation-function/objects-and-arrays.md#objects)).
 * `joinArrays`: joins an array under the key into one string with this separator ([Objects and arrays](../translation-function/objects-and-arrays.md#arrays)).
 * `postProcess`: the post processors to apply ([Plugins](../principles/plugins.md#post-processor)).
-* `keyPrefix`: only on the `t` that `getFixedT` returns ([getFixedT](#getfixedt)).
+* `keyPrefix`: only on the `t` that `getFixedT` returns ([getFixedT](#getfixedt)): replaces its bound prefix for this call, `''` for none. TypeScript types it with a selector, and `''` with a string key too, since 27.2.15.
 
 For this call instead of the global setting ([Configuration options](configuration-options.md)):
 

@@ -58,7 +58,16 @@ const { t } = useTranslation('translation', { keyPrefix: 'very.deeply.nested' })
 const text = t('key'); // -> "here"
 ```
 
-With a `keyPrefix`, keys with a namespace prefix such as `t('ns:key')` do not resolve.
+With a `keyPrefix`, keys with a namespace prefix such as `t('ns:key')` do not resolve. A `keyPrefix` in the options of one call replaces the hook's for that call, and `''` turns it off:
+
+```jsx
+// common.json: { "close": "Close", "gridSetting": { "title": "Grid settings" } }
+const { t } = useTranslation('common', { keyPrefix: 'gridSetting' });
+t('title'); // -> "Grid settings"
+t('close', { keyPrefix: '' }); // -> "Close"
+```
+
+With typed resources, `keyPrefix: ''` and the selector form `t($ => $.close, { keyPrefix: '' })` type-check since i18next 27.2.15.
 
 ### Optional lng option
 

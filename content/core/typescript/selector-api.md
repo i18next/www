@@ -83,7 +83,9 @@ const { t } = useTranslation('translation', { keyPrefix: 'very.deeply.nested' })
 t($ => $.key); // -> "here"
 ```
 
-Do not use `keyPrefix` if you want to switch to another namespace in the selector path: with `useTranslation(['translation', 'ns'], { keyPrefix: 'very.deeply.nested' })`, `t($ => $.ns.key)` does not work.
+Do not use `keyPrefix` if you want to switch to another namespace in the selector path: with `useTranslation(['translation', 'ns'], { keyPrefix: 'very.deeply.nested' })`, `t($ => $.ns.key)` does not work; override the prefix for that call instead, `t($ => $.key, { ns: 'ns', keyPrefix: '' })`.
+
+A `keyPrefix` in the options of one call types the selector against that prefix, `''` for none, since 27.2.15; before, the selector stayed typed against the bound prefix and `keyPrefix: ''` did not compile. An array of selectors still gets the bound prefix, and under `enableSelector: 'strict'` only `''` is typed per call.
 
 ## React
 
