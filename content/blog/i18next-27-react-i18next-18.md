@@ -9,8 +9,8 @@ imageAlt: The install command for i18next 27 and react-i18next 18, and three def
 
 ## Key takeaways
 
-- i18next 27.0.0 and react-i18next 18.0.0 came out together on 2026-11-07; the current versions are 27.2.2 and 18.0.3
-  (2026-11-19).
+- i18next 27.0.0 and react-i18next 18.0.0 came out together on 2026-11-07; the current versions are 27.2.15
+  (2026-12-18) and 18.0.4 (2026-12-19).
 - Four defaults change: `fallbackLng` is `false`, `returnEmptyString` is `false`, a language code without a region gets
   its canonical casing, and the types check interpolation variables.
 - A language code from a detector or `changeLanguage()` that has the shape of markup or a path is refused, unless you
@@ -128,7 +128,9 @@ TypeScript `^5 || ^6 || ^7`, unchanged.
   next fallback language, as CLDR does.
 - **27.1.2 and 27.1.3:** language codes and namespaces from requests no longer grow a server's memory without end, and
   a code named like an `Object.prototype` property no longer breaks loading.
-- **27.2.2 and 18.0.3** (2026-11-19) are the current versions. Every change is in the changelogs of
+- **27.2.13:** a security fix: `interpolation` options passed to one `t()` call no longer outlast it, so an
+  `escapeValue: false` stays with its call ([security notes](/misc/security-notes)).
+- **27.2.15 and 18.0.4** (2026-12-18 and 2026-12-19) are the current versions. Every change is in the changelogs of
   [i18next](https://github.com/i18next/i18next/blob/master/CHANGELOG.md) and
   [react-i18next](https://github.com/i18next/react-i18next/blob/master/CHANGELOG.md).
 
