@@ -46,7 +46,7 @@ Only `locales`, `extract.input` and `extract.output` are required. In `i18next.c
 ### extract
 
 * `input` (required): glob pattern(s) of the files to read.
-* `output` (required): the path of the translation files, with `{{language}}` and `{{namespace}}`, or a function `(language, namespace) => path`.
+* `output` (required): the path of the translation files, with `{{language}}` and `{{namespace}}`, or a function `(language, namespace) => path`. A namespace may hold subfolders (`features/auth`); a leading `/` is dropped, and a namespace with `.` or `..` segments, a drive letter or nothing but slashes stops the command, since its file would land outside the output folder (since 1.99.2).
 * `ignore` (no default): glob pattern(s) of files to leave out.
 * `outputFormat` (default `'json'`): `'json5'` (comments, trailing commas and formatting kept where possible), `'yaml'`, `'js'`, `'js-esm'`, `'js-cjs'` or `'ts'` (a module with `export default`). An `output` ending in `.json5`, `.yaml` or `.yml` picks its format by itself.
 * `mergeNamespaces` (default `false`): one file per language, with the namespaces as top-level keys; `output` then has no `{{namespace}}`.
