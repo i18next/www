@@ -46,6 +46,8 @@ With `debug: true`, i18next logs a warning (at `warn` level, via the library's c
 
 Before 27.2.3, `{{var}}` was open to the same with `escapeValue: false`; update, or keep `escapeValue: true`.
 
+Before 27.2.16, a value in the `defaultValue` (also its plural forms) or `joinArrays` of `$t()` options could add a placeholder or a nesting that the nested lookup resolved, so a `{{- var}}` in it wrote another value of the call unescaped and a `$t(…)` in it pulled in another key ([GHSA-5xg9-f724-hv46](https://github.com/i18next/i18next/security/advisories/GHSA-5xg9-f724-hv46)). Update, or keep values out of `defaultValue` and `joinArrays` in nesting options.
+
 ## Security advisories
 
 Reported vulnerabilities and the versions that fix them: [i18next's security advisories on GitHub](https://github.com/i18next/i18next/security/advisories).
