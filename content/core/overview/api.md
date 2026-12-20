@@ -144,7 +144,7 @@ i18next.t(['unknown.key', 'my.key']);
 
 #### Keys from outside input
 
-A key comes from your code. Do not build one from outside input, like `` t(`country.${code}`) `` with `code` from the URL; if you have to, check `code` against the codes you have texts for first. In server code a key easily comes from the request, from a route parameter for example, and a long crafted key can block the server. The same holds for `context`, which picks the key too, and for the options as a whole: pass the values from a request one by one, as in `t('greeting', { name: req.query.name })`, never the request's object, as in `t('greeting', req.query)`. i18next treats keys and options as your app's own, like its translations ([security policy](https://github.com/i18next/.github/blob/master/SECURITY.md#what-i18next-trusts)).
+A key comes from your code. Do not build one from outside input, like `` t(`country.${code}`) `` with `code` from the URL; if you have to, check `code` against the codes you have texts for first. A key that is not found is shown as it is, without escaping, so outside input in a key reaches the page as markup; with `saveMissing`, every made-up key also goes to your backend. In server code a key easily comes from the request, from a route parameter for example, and a long crafted key can block the server. The same holds for `context`, which picks the key too, and for the options as a whole: pass the values from a request one by one, as in `t('greeting', { name: req.query.name })`, never the request's object, as in `t('greeting', req.query)`. i18next treats keys and options as your app's own, like its translations ([security policy](https://github.com/i18next/.github/blob/master/SECURITY.md#what-i18next-trusts)).
 
 #### t options
 
