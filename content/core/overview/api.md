@@ -142,6 +142,10 @@ i18next.t(['unknown.key', 'my.key']);
 // -> will return value for 'my.key' in set language
 ```
 
+#### Keys from outside input
+
+A key comes from your code. Do not build one from outside input, like `` t(`country.${code}`) `` with `code` from the URL; if you have to, check `code` against the codes you have texts for first. In server code a key easily comes from the request, from a route parameter for example, and a long crafted key can block the server. i18next treats a key as your app's own, like its translations ([security policy](https://github.com/i18next/.github/blob/master/SECURITY.md#what-i18next-trusts)).
+
 #### t options
 
 Explained on their own page:
