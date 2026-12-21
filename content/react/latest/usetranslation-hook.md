@@ -90,4 +90,4 @@ When not using Suspense, you will need to handle the not-ready state yourself, e
 
 ### Troubleshooting
 
-**Blank screen or "suspended while rendering, but no fallback UI was specified"?** `useSuspense` is `true` by default: while translations load asynchronously (http backend, ...), the component suspends. Either wrap it in a `<Suspense fallback={...}>` boundary, or set `useSuspense: false` and handle the `ready` flag as shown above.
+**Blank screen, or "A component suspended while responding to synchronous input"?** `useSuspense` is `true` by default: while translations load asynchronously (http backend, ...), the component suspends. Without a `<Suspense>` boundary above it, React 19 shows nothing until they are loaded, and React 18 (on an update such as a click that shows the component) and `renderToString` throw this error; its hint to use `startTransition` is not the fix here. React 17 said "suspended while rendering, but no fallback UI was specified". Either wrap the component in a `<Suspense fallback={...}>` boundary, or set `useSuspense: false` and handle the `ready` flag as shown above.
