@@ -68,7 +68,7 @@ The matcher leaves out the root metadata files (`app/robots.ts`, `app/sitemap.ts
 
 The proxy:
 - Detects language from cookie > Accept-Language header > fallback
-- Redirects bare URLs to locale-prefixed paths (e.g., `/about` -> `/en/about`)
+- Redirects bare URLs to locale-prefixed paths (e.g., `/about` -> `/en/about`): for addresses typed by hand and links from outside your app; your own links carry the language (see [Links](#10-links-locale-in-path))
 - Sets a custom header (`x-i18next-current-language`) for Server Components
 - Persists the language in a cookie, but only when it changed: a cookie written by the proxy counts as a modified cookie for Next, and a modified cookie makes every Server Action revalidate and refetch the page. Set `persistCookie: false` if another system owns that cookie, and `cookieOptions` to scope it (e.g. `{ domain: '.example.com', secure: true }`)
 
@@ -233,6 +233,28 @@ export function LanguageSwitcher({ supportedLngs }: { supportedLngs: string[] })
 ```
 
 With [translated paths](translated-paths.md), use `getInternalPath` and `getLocalizedPath` instead of replacing the first segment. For the no-locale-path mode (cookie-based), see `useChangeLanguage` in [No-locale-path mode](no-locale-path.md).
+
+## 10. Links (locale-in-path)
+
+Put the language in every link of your app. In a Server Component, take it from `params`:
+
+```tsx
+import Link from 'next/link'
+
+export default async function Nav({ params }: { params: Promise<{ lng: string }> }) {
+  const { lng } = await params
+  return (
+    <nav>
+      <Link href={`/${lng}`}>Home</Link>
+      <Link href={`/${lng}/about`}>About</Link>
+    </nav>
+  )
+}
+```
+
+In a Client Component, take it from `useT().i18n.resolvedLanguage`. With [hideDefaultLocale](hide-default-locale.md) or [translated paths](translated-paths.md), `getLocalizedPath('/about', lng, i18nConfig)` from `next-i18next` builds the address.
+
+A link without the language (`<Link href="/about">`) goes through the proxy's redirect, which takes the language from the cookie. The proxy writes the cookie from the page a request comes from, so that prefetching a link in another language cannot change it; right after a switch it still holds the previous language. Next.js also keeps where a prefetched link redirected to for a few minutes. So bare links can switch the language back and forth while you navigate. For addresses without a language, use [`localeInPath: 'internal'`](internal-locale-mode.md) instead.
 
 ## In development
 
