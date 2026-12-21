@@ -64,6 +64,8 @@ Never build a number or a date as text; a [format](../translation-function/forma
 
 Name a key by what it is for (`button.save`), not by its text; otherwise a changed text changes its key, in the code and in every file ([Key fallback](fallback.md#key-not-found)).
 
+When the meaning changes (another action, another promise), use a new key; when only the wording improves, keep it. Existing translations, customer layers and released app versions still hold the old meaning, and a new key shows them as missing instead of silently outdated.
+
 ## 6. One key per meaning
 
 The same English word may need two translations elsewhere: "Open" as a verb ("Open the file") and as an adjective ("The shop is open") get two keys.
