@@ -1,5 +1,5 @@
 ---
-description: "One run from texts written into the code to a translated app: wrap them in t(), extract the keys, and have them translated in Locize."
+description: "One run from texts written into the code to translation files: wrap them in t() and extract the keys. Then Locize translates them, or, with --skip-locize, you or your agent do."
 ---
 
 # localize

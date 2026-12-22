@@ -37,6 +37,8 @@ Everything that is not specific to Next.js is [i18next](/) and [react-i18next](/
 - **Mixed routers:** the App Router and the Pages Router in one app, scoped with `basePath`.
 - **Any i18next backend:** `i18next-http-backend`, `i18next-chained-backend` and others, see
   [Custom backends](guides/backends.md).
+- **Typed keys:** once [the types are set up](/overview/typescript), TypeScript reports a key your translation files do
+  not have, in `getT()` and `useT()`, before you release.
 - **A proxy without Node.js modules,** so it runs on the Edge runtime.
 - **The Pages Router API:** `appWithTranslation` and `serverSideTranslations`, imported from `next-i18next/pages` and
   `next-i18next/pages/serverSideTranslations`.

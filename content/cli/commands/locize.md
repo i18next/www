@@ -1,5 +1,5 @@
 ---
-description: "Keep the translation files in step with a Locize project: download, upload and migrate."
+description: "Keep the translation files in step with a Locize project: download, migrate and sync. --changed-only syncs just the keys changed on your branch, --update-values also sends changed texts of existing keys."
 ---
 
 # Locize integration
