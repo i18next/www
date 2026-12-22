@@ -13,7 +13,7 @@ only where a page asks for them. Since Astro 4.0 it has [i18n routing](https://d
 built in: every language gets its own address (`/en/`, `/de/`), and helpers such as `getRelativeLocaleUrl` build the
 links.
 
-What the routing does not give you is a `t()`: no plurals, no interpolation, no fallback to the default language.
+What the routing does not give you is a `t()`: no plurals, no interpolation, no fallback for a missing text.
 Astro's own [i18n recipe](https://docs.astro.build/en/recipes/i18n/) keeps the strings of every language in one `ui.ts`
 object and looks them up by hand, which stops where plurals and interpolation begin. Plain i18next fills that gap while Astro
 renders the pages. In a static build it runs only then: in our test of 2026-11-19 (Astro 7.4.13, i18next 27.2.2) the
