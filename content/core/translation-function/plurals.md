@@ -69,6 +69,17 @@ i18next.t('file', { count: 1000000 });
 // -> "1000000 fichiers" (before v27.1.0: "file", or the fallback language)
 ```
 
+A plain `key` in the same file comes before `_other`, so it is used for every missing form, not only for the singular:
+
+```javascript
+// fr: { "file": "Fichier", "file_one": "{{count}} fichier", "file_other": "{{count}} fichiers" }
+i18next.t('file'); // -> "Fichier"
+i18next.t('file', { count: 2 }); // -> "2 fichiers"
+i18next.t('file', { count: 1000000 }); // -> "Fichier", as "file_many" is missing
+```
+
+Use the plain `key` for the text without a number, and give each language all its plural forms.
+
 A form that is filled in from `_other` is not reported as missing at runtime (`saveMissing`, `missingKeyHandler`, `exists()`).
 
 ## Which forms a language needs <a id="how-to-find-the-correct-plural-suffix"></a>
