@@ -320,7 +320,7 @@ When the children hold `{{ count }}` as a number, you can leave out the `count` 
 
 All props are optional, but without `i18nKey` the text of the children is the key.
 
-* `i18nKey` (string): the key. It can carry the namespace as `'ns:key'` (with `nsSeparator`); with text as keys, use the `ns` prop instead: `<Trans i18nKey="myKey" ns="myNS"></Trans>`.
+* `i18nKey` (string, or a selector `i18nKey={$ => $.myKey}` with [`enableSelector`](/typescript/selector-api#react)): the key. It can carry the namespace as `'ns:key'` (with `nsSeparator`); with text as keys, use the `ns` prop instead: `<Trans i18nKey="myKey" ns="myNS"></Trans>`.
 * `ns` (string): the namespace.
 * `t` (function): the `t` function to use instead of the one from the nearest [provider](i18nextprovider.md) or the global instance, for example from `useTranslation('myNamespace')`.
 * `count` (number): the value for plurals; see [Plural](#plural).

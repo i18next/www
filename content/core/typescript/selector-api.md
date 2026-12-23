@@ -96,11 +96,17 @@ const { t } = useTranslation(['ns1', 'ns2', 'ns3']);
 t($ => $.key); // from ns1, the first namespace
 t($ => $.ns2.key); // from ns2
 
-<Trans i18nKey="userMessagesUnread" count={count}>
-  Hello <strong title={t($ => $.nameTitle)}>{{name}}</strong>, you
-  have {{count}} unread message. <Link to="/msgs">Go to messages</Link>.
-</Trans>
+// "userMessagesUnread_one": "Hello <bold>{{name}}</bold>, you have {{count}} unread message."
+<Trans
+  t={t}
+  i18nKey={$ => $.userMessagesUnread}
+  count={count}
+  values={{ name }}
+  components={{ bold: <strong title={t($ => $.nameTitle)} /> }}
+/>
 ```
+
+With `enableSelector`, `i18nKey` takes a selector like `t()`; a string such as `i18nKey="userMessagesUnread"` is a type error. With `t={t}`, the selector starts at the `keyPrefix` of that `t`. Objects in the children (`<strong>{{name}}</strong>`) are a type error too, unless you [allow them](/react/latest/trans-component), so the example passes `values`.
 
 ## `returnObjects` with type parameters
 
