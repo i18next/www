@@ -275,13 +275,18 @@ next-i18next keeps `react-i18next`.
 - **Client Components:** `const { t } = useT()` and `Trans` from `next-i18next/client`.
 - **Pages Router:** `useTranslation` and `Trans` from `next-i18next/pages`. A page that loads no translations
   (no `serverSideTranslations()` in it or in a helper it imports) is named in a warning.
-- **A component that Server and Client Components both render** is left as it is: its texts stay, named in a
-  warning, unless it gets `t` as a prop (and `i18n` too for a `<Trans>`), which it then uses. With next-i18next
-  16.6.0 or later, `useT()` works in such a component on [both sides](/next/app-router/setup#components-for-both-sides);
-  add it yourself.
+- **A component that Server and Client Components both render** gets `useT()` and `Trans` from
+  `next-i18next/client` too, which work on [both sides](/next/app-router/setup#components-for-both-sides); the
+  `<Trans>` gets `t={t}`. In an app without the Pages Router, so does a component in a file that no page or layout
+  imports, unless it belongs to another package of the workspace. This needs i18next-cli 1.100.0, next-i18next 16.6.0
+  or later, and one config for the app, set with `initServerI18next()` (an app that is not set up yet gets it from the
+  setup steps). Otherwise, with an older version or with `createServerI18next()`, its texts stay, named in a warning,
+  unless it gets `t` as a prop (and `i18n` too for a `<Trans>`), which it then uses. The same goes for a component that
+  Server Components and the Pages Router both render.
 - Left as they are, each named in a warning: texts outside components (next-i18next has no global `t`), files
-  no page or layout imports (which side renders them is not known), API routes (`route.ts` under `app/`,
-  `pages/api/`), Server Actions and cached functions (`'use server'`, `'use cache'`: `getT()` there needs
+  no page or layout imports in an app with the Pages Router, in another package of the workspace, or where `useT()`
+  does not work on both sides (what renders them is not known), `async` components in a file that Client Components
+  may import, API routes (`route.ts` under `app/`, `pages/api/`), Server Actions and cached functions (`'use server'`, `'use cache'`: `getT()` there needs
   `{ lng }`), a Server Component wrapped in `memo()` or `forwardRef()`, and language switches: next-i18next
   changes the language through the route or `useChangeLanguage()`.
 - No init file: next-i18next sets i18next up itself. When it is not set up yet, the steps are printed (install,

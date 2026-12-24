@@ -58,7 +58,7 @@ The Locize steps in the matrix:
 
 **Safe to re-run:** the command is idempotent. Already-wrapped strings are not re-instrumented, extraction is deterministic, and syncing never overwrites translations edited remotely (no `--update-values` unless you pass it; locize-cli's `--reference-language-only` default keeps target languages safe).
 
-> **Next.js:** instrument writes next-i18next's calls, `await getT()` in Server Components and `useT()` in Client Components (see [instrument](instrument.md)). Review the warnings: texts in components that both render stay as they are.
+> **Next.js:** instrument writes next-i18next's calls, `await getT()` in Server Components and `useT()` in Client Components and in components that both render (see [instrument](instrument.md)). Review the warnings: they name the texts it left, and why.
 
 **Non-React stacks (Vue, Svelte, …):** the instrument step transforms React/JSX out of the box. For other stacks, add a plugin that covers your file type (community: [i18next-cli-vue](https://github.com/PBK-B/i18next-cli-vue), [i18next-cli-plugin-svelte](https://github.com/dreamscached/i18next-cli-plugin-svelte); or write your own via the [plugin system](../guides/plugins.md) `instrumentOnLoad`/`onLoad` hooks). With a matching plugin configured, `localize` runs the full flow; without one, the instrument step is skipped with guidance and the remaining steps (extract → Locize → auto-translate) still run. For Astro, the official [i18next-cli-plugin-astro](/astro) lets `extract`, `status` and `lint` read `.astro` files; it does not instrument them, so the instrument step is skipped there too.
 
