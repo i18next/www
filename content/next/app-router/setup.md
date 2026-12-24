@@ -10,6 +10,26 @@ description: "Set up next-i18next in an App Router app: the language in the addr
 npm install next-i18next i18next react-i18next
 ```
 
+### Next.js before 16.3
+
+`getT()` reads the language from Next.js's root params (`next/root-params`), which Next.js has out of the box since 16.3. With an older version:
+
+| Next.js | What it needs |
+|---|---|
+| 15.5 to 16.2 | Set `experimental: { rootParams: true }` in your Next.js config, or the build stops with "'next/root-params' can only be imported when `experimental.rootParams` is enabled". With `cacheComponents: true`, 16.0 to 16.2 have it on already |
+| 15.0 to 15.4 | Nothing: the language comes from the header the proxy sets. webpack warns that it can't resolve `next/root-params`. Pages are only prerendered if you pass the language: `getT('home', { lng })`, as in a [static export](static-export.md) |
+| 14 | An alias, or the build stops with "Can't resolve 'next/root-params'". Then the same as for 15.0 to 15.4 |
+
+```js
+// next.config.mjs, for Next.js 14 only
+export default {
+  webpack: (config) => {
+    config.resolve.alias = { 'next/root-params': false, ...config.resolve.alias }
+    return config
+  },
+}
+```
+
 ## 2. Translation files
 
 Put the JSON files in `app/i18n/locales/` and load them with a `resourceLoader` (next step). The bundler then includes them, so this works on every host, serverless platforms included:
@@ -17,8 +37,10 @@ Put the JSON files in `app/i18n/locales/` and load them with a `resourceLoader` 
 ```
 app/i18n/locales/en/common.json
 app/i18n/locales/en/home.json
+app/i18n/locales/en/footer.json
 app/i18n/locales/de/common.json
 app/i18n/locales/de/home.json
+app/i18n/locales/de/footer.json
 ```
 
 Files in `public/locales/` work without a `resourceLoader`, but only with local or traditional hosting: on serverless platforms (Vercel, AWS Lambda) the files in `public/` are served from a CDN and are not on the file system at run time.
@@ -34,7 +56,7 @@ const i18nConfig: I18nConfig = {
   supportedLngs: ['en', 'de'],
   fallbackLng: 'en',
   defaultNS: 'common',
-  ns: ['common', 'home'],
+  ns: ['common', 'home', 'footer'],
   // bundled with the app, so it works on every host
   resourceLoader: (language, namespace) =>
     import(`./app/i18n/locales/${language}/${namespace}.json`),
@@ -74,25 +96,29 @@ The proxy:
 
 ## 5. Server module
 
-Bind the config once, in a module of its own, and import `getT` from it everywhere on the server (next-i18next 16.3 and later):
+Set the config of your app once, in a module of its own, and import `getT` from it everywhere on the server:
 
 ```ts
 // i18n.server.ts
-import { createServerI18next } from 'next-i18next/server'
+import { initServerI18next } from 'next-i18next/server'
 import i18nConfig from './i18n.config'
 
 export const { getT, getResources, generateI18nStaticParams } =
-  createServerI18next(i18nConfig)
+  initServerI18next(i18nConfig)
 ```
 
-Layouts, pages, `generateMetadata` and Route Handlers import from this module, so there is no initialization step and no order to get right. Next.js's own [internationalization guide](https://nextjs.org/docs/app/guides/internationalization) works the same way: pages import their translations from one module. Call `createServerI18next` once, at module scope: each call creates its own i18next instance. The examples import it as `@/i18n.server`, with the `@/` alias that create-next-app sets up.
+Layouts, pages, `generateMetadata` and Route Handlers import from this module, so the config is always set before the first `getT()`. Next.js's own [internationalization guide](https://nextjs.org/docs/app/guides/internationalization) works the same way: pages import their translations from one module. The examples import it as `@/i18n.server`, with the `@/` alias that create-next-app sets up.
+
+Before next-i18next 16.6.0, use `createServerI18next` here (16.3 and later). It returns the same functions, bound to the config you pass, and is still there for apps with several configs, [one per tenant](../guides/multi-tenant.md) or per root layout: `initServerI18next` sets one for the whole process. It does not set the config of the app, which `I18nProvider` without props and `useT` in Server Components need (steps 6 and 7).
 
 ## 6. Root layout
+
+Move the layout and the pages of your app into `app/[lng]/`. There must be no `app/layout.tsx` above it: `app/[lng]/layout.tsx` is the root layout.
 
 ```tsx
 // app/[lng]/layout.tsx
 import { I18nProvider } from 'next-i18next/client'
-import { getT, getResources, generateI18nStaticParams } from '@/i18n.server'
+import { getT, generateI18nStaticParams } from '@/i18n.server'
 
 export async function generateStaticParams() {
   return generateI18nStaticParams()
@@ -100,44 +126,56 @@ export async function generateStaticParams() {
 
 export default async function RootLayout({
   children,
-  params,
 }: {
   children: React.ReactNode
-  params: Promise<{ lng: string }>
 }) {
-  const { lng } = await params
-  const { i18n } = await getT()
-  const resources = getResources(i18n)
+  const { lng } = await getT()
 
   return (
     <html lang={lng}>
       <body>
-        <I18nProvider language={lng} resources={resources}>
-          {children}
-        </I18nProvider>
+        <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
   )
 }
 ```
 
-Key points:
-- `getResources(i18n)`: serializes loaded translations for client hydration
-- `I18nProvider`: wraps children so client components can use `useT()`
+`I18nProvider` hands the translations to the Client Components. Without a `language` (next-i18next 16.6.0 and later) it takes everything from the server config:
+- the language of the request
+- the translations of the namespaces in `ns`, in that language and its fallbacks; the other languages are not sent
+- `supportedLngs`, `defaultNS`, `fallbackLng` and the locale paths
 
-### With initServerI18next instead
-
-`initServerI18next(config)` at module scope in the root layout sets the config for `getT` from `next-i18next/server`, without a module of your own:
+A namespace that a Client Component uses has to be in `ns`: the browser gets only these and shows the keys of others. Props you pass win. To send fewer namespaces, choose them:
 
 ```tsx
-// app/[lng]/layout.tsx
-import { initServerI18next, getT, getResources, generateI18nStaticParams } from 'next-i18next/server'
-import i18nConfig from '../../i18n.config'
+const { i18n, lng } = await getT()
+// the current language and the fallback language
+const resources = getResources(i18n, ['common'], [lng, 'en'])
 
-initServerI18next(i18nConfig)
+<I18nProvider resources={resources}>{children}</I18nProvider>
 ```
 
-It is a side effect: it has to run in the process before the first `getT()`. Module scope of the root layout works because Next loads the root layout before anything below it, but nothing enforces it if a second copy of `next-i18next/server` calls `getT()` first, for example from a Route Handler, which is bundled in its own layer. The server module above has no such order.
+`I18nProvider` never takes over `i18nextOptions` and `use`: a function cannot be passed to a Client Component, and backend options may hold an API key that must not reach the browser. Pass the options the browser needs as `i18nextOptions`, and options that are functions from a [Client Component of your own](#passing-language-and-translations-yourself).
+
+### Passing language and translations yourself
+
+Before 16.6.0, and when a Client Component of yours renders `I18nProvider`, compute the language and the translations in the layout and pass them:
+
+```tsx
+const { i18n, lng } = await getT()
+const resources = getResources(i18n, undefined, [lng, 'en'])
+
+<I18nProvider language={lng} resources={resources} fallbackLng="en">
+  {children}
+</I18nProvider>
+```
+
+Pass `defaultNS` and `supportedLngs` as well if your config sets them.
+
+### Without a server module <a id="with-initserveri18next-instead"></a>
+
+You can also call `initServerI18next(i18nConfig)` at module scope in the root layout and import `getT` from `next-i18next/server`. It then has to run in the process before the first `getT()`. Next loads the root layout before anything below it, but a Route Handler is bundled in its own layer and may call `getT()` first. The server module has no such order.
 
 ## 7. Server Components
 
@@ -156,27 +194,53 @@ export async function generateMetadata() {
 }
 ```
 
-On Next.js 16.3+ `getT()` resolves the language from the `[lng]` root param (via `next/root-params`) before falling back to the proxy header and cookie. Reading a root param does not opt the route out of static prerendering, so `getT()` is safe in prerendered routes (including with `cacheComponents: true`). Route Handlers and Server Actions have no root params: pass `{ lng }` explicitly there.
+`getT()` resolves the language from the `[lng]` root param (via `next/root-params`) before falling back to the proxy header and cookie. Reading a root param does not opt the route out of static prerendering, so `getT()` is safe in prerendered routes (including with `cacheComponents: true`). Route Handlers and Server Actions have no root params: pass `{ lng }` explicitly there.
 
 With `cacheComponents: true`, `next dev` reports "uncached data" at a `getT()` call when that render reads translations from disk with `fs`, once per language: with an `fs`-based `resourceLoader` (like the one in [In development](#in-development)), or without a `resourceLoader`, where locale files are read from `public/locales`. An `import()`-based `resourceLoader` does not trigger it. Either way it is file I/O in the dev render, not a dynamic route: `next build` is the check to trust, and it prerenders every locale.
 
-For the `Trans` component in Server Components, import it from `react-i18next` and pass both `t` and `i18n`. In a Server Component, the `react-server` export condition of react-i18next gives the variant without React context:
+For texts with markup, import `Trans` from `next-i18next/client`:
 
 ```tsx
-import { Trans } from 'react-i18next'
+import { Trans } from 'next-i18next/client'
 import { getT } from '@/i18n.server'
 
 export default async function Page() {
-  const { t, i18n } = await getT()
+  const { t } = await getT()
   return (
-    <Trans t={t} i18n={i18n} i18nKey="welcome">
+    <Trans t={t} i18nKey="welcome">
       Welcome to <strong>next-i18next</strong>
     </Trans>
   )
 }
 ```
 
-With react-i18next older than 18, import it from `react-i18next/TransWithoutContext` instead.
+Before 16.6.0, import it from `react-i18next/TransWithoutContext` in Server Components and pass `i18n` from `getT()` as well.
+
+### Components for both sides
+
+`useT` and `Trans` from `next-i18next/client` also work in Server Components that are not `async` (16.6.0 and later). A component without `'use client'` can then be imported by Server and Client Components alike, and needs one version only:
+
+```tsx
+// components/Footer.tsx
+import Link from 'next/link'
+import { useT, Trans } from 'next-i18next/client'
+
+export function Footer() {
+  const { t, i18n } = useT('footer')
+  return (
+    <footer>
+      <p>{t('description')}</p>
+      <Trans t={t} i18nKey="madeBy">
+        Made by <Link href={`/${i18n.resolvedLanguage}/about`}>us</Link>
+      </Trans>
+    </footer>
+  )
+}
+```
+
+In a Server Component, `useT` uses the config set with `initServerI18next()`. The root layout above imports the server module, so it is set on every page.
+
+React has no hooks in `async` components: use `await getT()` there.
 
 ## 8. Client Components
 
@@ -252,7 +316,7 @@ export default async function Nav({ params }: { params: Promise<{ lng: string }>
 }
 ```
 
-In a Client Component, take it from `useT().i18n.resolvedLanguage`. With [hideDefaultLocale](hide-default-locale.md) or [translated paths](translated-paths.md), `getLocalizedPath('/about', lng, i18nConfig)` from `next-i18next` builds the address.
+In a Client Component, or a [component for both sides](#components-for-both-sides), take it from `useT().i18n.resolvedLanguage`. With [hideDefaultLocale](hide-default-locale.md) or [translated paths](translated-paths.md), `getLocalizedPath('/about', lng, i18nConfig)` from `next-i18next` builds the address.
 
 A link without the language (`<Link href="/about">`) goes through the proxy's redirect, which takes the language from the cookie. The proxy writes the cookie from the page a request comes from, so that prefetching a link in another language cannot change it; right after a switch it still holds the previous language. Next.js also keeps where a prefetched link redirected to for a few minutes. So bare links can switch the language back and forth while you navigate. For addresses without a language, use [`localeInPath: 'internal'`](internal-locale-mode.md) instead.
 

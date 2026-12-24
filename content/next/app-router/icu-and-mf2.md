@@ -44,12 +44,12 @@ export default i18nConfig
 }
 ```
 
-In the root layout, import `I18nProvider` from `next-i18next/icu` instead of `next-i18next/client`. It takes the same props and registers i18next-icu on the client instance:
+In the root layout, import `I18nProvider` from `next-i18next/icu` instead of `next-i18next/client`. It works the same and registers i18next-icu on the client instance:
 
 ```tsx
 // app/[lng]/layout.tsx
 import { I18nProvider } from 'next-i18next/icu' // or 'next-i18next/mf2'
-import { getT, getResources, generateI18nStaticParams } from '@/i18n.server'
+import { getT, generateI18nStaticParams } from '@/i18n.server'
 
 export async function generateStaticParams() {
   return generateI18nStaticParams()
@@ -57,31 +57,28 @@ export async function generateStaticParams() {
 
 export default async function RootLayout({
   children,
-  params,
 }: {
   children: React.ReactNode
-  params: Promise<{ lng: string }>
 }) {
-  const { lng } = await params
-  const { i18n } = await getT()
+  const { lng } = await getT()
 
   return (
     <html lang={lng}>
       <body>
-        <I18nProvider language={lng} resources={getResources(i18n)}>
-          {children}
-        </I18nProvider>
+        <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
   )
 }
 ```
 
-A Server Component cannot pass a plugin class to a Client Component as a prop: `<I18nProvider use={[ICU]}>` in a layout fails the build with "Functions cannot be passed directly to Client Components". `next-i18next/icu` is a Client module that imports the plugin itself, so no `'use client'` wrapper of your own is needed. `useT`, `useChangeLanguage` and `Trans` still come from `next-i18next/client`.
+Before next-i18next 16.6.0, [pass language and translations yourself](setup.md#passing-language-and-translations-yourself).
+
+A Server Component cannot pass a plugin class to a Client Component as a prop: `<I18nProvider use={[ICU]}>` in a layout fails the build with "Functions cannot be passed directly to Client Components". The provider of `next-i18next/icu` imports the plugin itself on the client, so no `'use client'` wrapper of your own is needed. `useT`, `useChangeLanguage` and `Trans` still come from `next-i18next/client`.
 
 Notes:
-- The client instance does not read the server config. Plugin options in `i18nextOptions.i18nFormat` (for example `bidiIsolation: 'none'` for MF2) have to be passed to `I18nProvider` as well, via its `i18nextOptions` prop, or the server and client render different text.
-- The proxy imports the same config, so the plugin ends up in the proxy bundle too (about 40 KB for i18next-icu). To keep it out, leave `use` out of the shared config and add it in the [server module](setup.md#5-server-module): `createServerI18next({ ...i18nConfig, use: [ICU] })`.
+- `I18nProvider` does not take over the `i18nextOptions` of the server config. Plugin options in `i18nextOptions.i18nFormat` (for example `bidiIsolation: 'none'` for MF2) have to be passed to `I18nProvider` as well, via its `i18nextOptions` prop, or the server and client render different text.
+- The proxy imports the same config, so the plugin ends up in the proxy bundle too (about 40 KB for i18next-icu). To keep it out, leave `use` out of the shared config and add it in the [server module](setup.md#5-server-module): `initServerI18next({ ...i18nConfig, use: [ICU] })`.
 - For MF2, put `MF2` from `i18next-mf2` into `use` and import `I18nProvider` from `next-i18next/mf2`. Messages are written in MF2 syntax, e.g. `.input {$count :number} .match $count one {{You have {$count} photo.}} * {{You have {$count} photos.}}`.
 
 ## Server Components

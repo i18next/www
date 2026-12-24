@@ -20,6 +20,6 @@ In this mode:
 - Routes live under `app/[lng]/` exactly like the default mode, so `generateI18nStaticParams()` prerenders every locale
 - The proxy detects the language (cookie > Accept-Language > fallback) and **rewrites** `/about` to `/de/about` internally: the public URL never shows a locale
 - Explicit locale paths (`/de/about`) are served as-is, like in the default mode: the proxy never redirects them, so `<Link>` prefetches cannot flip the language cookie. Your own links should be clean (`/about`)
-- `getT()` reads the language from the `[lng]` root param (Next.js 16.3+), so it does not opt the route out of prerendering
+- `getT()` reads the language from the `[lng]` root param (with [Next.js 15.5 or later](setup.md#nextjs-before-163)), so it does not opt the route out of prerendering
 - Use `useChangeLanguage()` for language switching, as in no-locale-path mode
 - `hideDefaultLocale` has no effect here

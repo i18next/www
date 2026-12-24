@@ -20,7 +20,7 @@ Create one server i18next per tenant with `createServerI18next` and keep it for 
 // i18n.server.ts
 import { headers } from 'next/headers'
 import { createServerI18next } from 'next-i18next/server'
-import { i18nConfig } from './i18n.config'
+import i18nConfig from './i18n.config'
 
 const tenants = new Set(['a.example.com', 'b.example.com'])
 const servers = new Map<string, ReturnType<typeof createServerI18next>>()
@@ -53,7 +53,21 @@ export default async function Page() {
 }
 ```
 
-Pass the tenant's resources to `I18nProvider` the same way, with `getResources` from the same `getTenantI18n()` result. Each tenant's translations are loaded once per process; when a tenant edits them at runtime, call `i18n.reloadResources()` on that tenant's instance (`const { i18n } = await getT()`).
+Pass the tenant's language and resources to `I18nProvider` in the layout, with `getT` and `getResources` from the same `getTenantI18n()` result:
+
+```tsx
+const { getT, getResources } = await getTenantI18n()
+const { i18n, lng } = await getT()
+const resources = getResources(i18n, undefined, [lng, 'en'])
+
+<I18nProvider language={lng} resources={resources} fallbackLng="en">
+  {children}
+</I18nProvider>
+```
+
+In Server Components, use the tenant's `getT()`, and pass its `t` to `Trans` (before 16.6.0, import `Trans` from `react-i18next/TransWithoutContext` and pass `i18n` as well). `useT()` from `next-i18next/client` and `I18nProvider` without `language` cannot know the tenant there: they use the config set with `initServerI18next()` and throw an error when there is none. Client Components use `useT()` as usual.
+
+Each tenant's translations are loaded once per process; when a tenant edits them at runtime, call `i18n.reloadResources()` on that tenant's instance (`const { i18n } = await getT()`).
 
 ## Pages Router
 

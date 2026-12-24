@@ -8,7 +8,7 @@ The [App Router setup](setup.md) also works as a static site without a server, i
 
 - Set `output: 'export'` in `next.config.js` and delete `proxy.ts`: a static export has no server, so the proxy cannot run.
 - Keep `generateI18nStaticParams()` in `app/[lng]/layout.tsx`. `next build` writes one page per language and route (`out/en.html`, `out/de/about.html`, ...).
-- `getT()` reads the language from the `[lng]` root param on Next.js 16.3+. On older versions, pass it from `params`: `getT('home', { lng })`.
+- `getT()`, and in Server Components `useT()` and `I18nProvider`, read the language from the `[lng]` root param, which Next.js 15.5 to 16.2 has behind [a setting](setup.md#nextjs-before-163). Before 15.5, pass it from `params` everywhere: `getT('home', { lng })`, `useT('home', { lng })` in Server Components, and [language and translations](setup.md#passing-language-and-translations-yourself) to `I18nProvider`.
 - `hideDefaultLocale`, `localeInPath: false` and `localeInPath: 'internal'` depend on the proxy and do not work here.
 - Nothing redirects bare paths or writes the language cookie: link to locale paths (`/de/about`), and `/` follows the browser languages on every visit.
 

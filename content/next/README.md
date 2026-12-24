@@ -30,7 +30,8 @@ Everything that is not specific to Next.js is [i18next](/) and [react-i18next](/
 
 ## What there is <a id="what-v16-brings"></a>
 
-- **App Router:** `getT()` in Server Components, `useT()` in Client Components, `createProxy()` for language detection
+- **App Router:** `getT()` in Server Components, `useT()` in Client Components and in
+  [components for both sides](app-router/setup.md#components-for-both-sides), `createProxy()` for language detection
   and routing.
 - **Language in the path or not:** locale-in-path (`/en/about`), no-locale-path (the language in a cookie) and internal
   locale mode (clean addresses, static prerendering per language).

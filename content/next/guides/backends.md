@@ -56,7 +56,7 @@ const i18nConfig: I18nConfig = {
 export default i18nConfig
 ```
 
-For the client-side `I18nProvider`, pass custom backend plugins via the `use` prop:
+For the client-side `I18nProvider`, pass custom backend plugins via the `use` prop, in a component with `'use client'` (a Server Component cannot pass a plugin):
 
 ```tsx
 <I18nProvider

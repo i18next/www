@@ -275,8 +275,10 @@ next-i18next keeps `react-i18next`.
 - **Client Components:** `const { t } = useT()` and `Trans` from `next-i18next/client`.
 - **Pages Router:** `useTranslation` and `Trans` from `next-i18next/pages`. A page that loads no translations
   (no `serverSideTranslations()` in it or in a helper it imports) is named in a warning.
-- **A component that Server and Client Components both render** works with neither: its texts stay, named in a
-  warning, unless it gets `t` as a prop (and `i18n` too for a `<Trans>`), which it then uses.
+- **A component that Server and Client Components both render** is left as it is: its texts stay, named in a
+  warning, unless it gets `t` as a prop (and `i18n` too for a `<Trans>`), which it then uses. With next-i18next
+  16.6.0 or later, `useT()` works in such a component on [both sides](/next/app-router/setup#components-for-both-sides);
+  add it yourself.
 - Left as they are, each named in a warning: texts outside components (next-i18next has no global `t`), files
   no page or layout imports (which side renders them is not known), API routes (`route.ts` under `app/`,
   `pages/api/`), Server Actions and cached functions (`'use server'`, `'use cache'`: `getT()` there needs

@@ -38,22 +38,23 @@ export function LanguageSwitcher() {
 }
 ```
 
-The root layout reads the language from `getT()` instead of URL params:
+The root layout is the one from the setup, without `generateStaticParams`:
 
 ```tsx
 // app/layout.tsx (no [lng] segment)
 export default async function RootLayout({ children }) {
-  const { i18n, lng } = await getT()
-  const resources = getResources(i18n)
+  const { lng } = await getT()
 
   return (
-    <I18nProvider language={lng} resources={resources}>
-      <html lang={lng}>
-        <body>{children}</body>
-      </html>
-    </I18nProvider>
+    <html lang={lng}>
+      <body>
+        <I18nProvider>{children}</I18nProvider>
+      </body>
+    </html>
   )
 }
 ```
+
+Before next-i18next 16.6.0, [pass language and translations yourself](setup.md#passing-language-and-translations-yourself).
 
 See [`examples/app-router-no-locale-path`](https://github.com/i18next/next-i18next/blob/master/examples/app-router-no-locale-path) for a complete example.
