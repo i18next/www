@@ -11,6 +11,11 @@
 * [status](commands/status.md)
 * [lint](commands/lint.md)
 * [types](commands/types.md)
+* [sync](commands/sync.md)
+* [rename-key](commands/rename-key.md)
+* [instrument](commands/instrument.md)
+* [migrate-config](commands/migrate-config.md)
+* [Locize commands](commands/locize.md)
 
 ## How it works
 
@@ -26,11 +31,6 @@
 
 * [Configuration](configuration.md)
 * [Global options](commands/global-options.md)
-* [sync](commands/sync.md)
-* [instrument](commands/instrument.md)
-* [rename-key](commands/rename-key.md)
-* [migrate-config](commands/migrate-config.md)
-* [Locize commands](commands/locize.md)
 * [Supported patterns](reference/supported-patterns.md)
 * [Programmatic usage](reference/programmatic-usage.md)
 
