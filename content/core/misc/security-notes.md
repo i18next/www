@@ -12,6 +12,8 @@ Turn escaping off only where the output is not HTML or something else escapes it
 
 Before 27.2.13, `interpolation` options passed to one `t()` call could outlast it: when a value threw while it was inserted (an object that cannot become a string, from a JSON body for example), that call's `escapeValue: false` stayed on for later calls of the instance and its clones, and since 27.2.3 a nested `$t()` could end a call's `escapeValue: true` early ([GHSA-8wxj-2q28-5gvw](https://github.com/i18next/i18next/security/advisories/GHSA-8wxj-2q28-5gvw)). Update, or pass only strings and numbers from requests as values.
 
+Before 27.2.17, a very long value with many unclosed placeholders (`{{{{{{…`), inserted with `{{- name}}`, blocked `t()` for seconds: about 0.8 for 64,000 characters, four times as long at twice the length ([GHSA-w4q2-6pcp-m7vr](https://github.com/i18next/i18next/security/advisories/GHSA-w4q2-6pcp-m7vr)). Update, or limit the length of outside input before you pass it to `t()`.
+
 ## Resolving syntax inside values
 
 By default a value is inserted as text: a value that contains `{{…}}` or `$t(…)` stays as it is (`skipOnVariables: true`). With `skipOnVariables: false`, i18next resolves that syntax too, so a value can pull in other keys with `$t(…)` and other values of the call with `{{…}}`. Set it only for values your own code sets; with user input, the input decides which texts are shown.
