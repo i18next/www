@@ -84,7 +84,7 @@ A form that is filled in from `_other` is not reported as missing at runtime (`s
 
 ## Which forms a language needs <a id="how-to-find-the-correct-plural-suffix"></a>
 
-[`i18next-cli extract`](/cli/commands/extract) writes each language's forms into its file: `_one` and `_other` for English, `_zero` to `_other` for Arabic. To look them up yourself:
+[`i18next-cli extract`](/cli/commands/extract) writes each language's forms into its file: `_one` and `_other` for English, `_zero` to `_other` for Arabic. If your primary language has only one form (Chinese, Japanese, Korean), a new key gets the plain `key` there; see [Plural forms](/cli/commands/extract#plural-forms). To look them up yourself:
 
 ```javascript
 new Intl.PluralRules('ar').resolvedOptions().pluralCategories

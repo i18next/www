@@ -49,3 +49,11 @@ npx i18next-cli extract --sync-primary --watch
 # (no separate `types -w` needed)
 npx i18next-cli extract --watch --with-types
 ```
+
+## Plural forms
+
+A key used with `count` gets the [plural forms](/translation-function/plurals) of each language: `item_one` and `item_other` in English, `item_other` in Japanese.
+
+If the **primary language** has only one form (Chinese, Japanese, Korean), a new key gets the plain `item` in that language. `item_other` and `item_zero` stay if they are already in the file. Before 1.100.0, `extract` removed them or added `item` next to them; after updating, delete such an extra `item` once.
+
+**Ordinals** (`ordinal: true`) have keys of their own, `place_ordinal_one` to `place_ordinal_other`, in the ordinal forms of each language: four in English, only `place_ordinal_other` in German or Chinese. Before 1.100.0, a language with one ordinal form got `place_one` and `place_other`, or the plain `place`. The next `extract` moves these texts to the new keys, so your files change once, and `extract --ci` fails until you commit them. Forms that are new to a language, such as `place_ordinal_two` in English, need a translation.
