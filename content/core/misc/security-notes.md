@@ -48,6 +48,10 @@ Before 27.2.3, `{{var}}` was open to the same with `escapeValue: false`; update,
 
 Before 27.2.16, a value in the `defaultValue` (also its plural forms) or `joinArrays` of `$t()` options could add a placeholder or a nesting that the nested lookup resolved, so a `{{- var}}` in it wrote another value of the call unescaped and a `$t(…)` in it pulled in another key ([GHSA-5xg9-f724-hv46](https://github.com/i18next/i18next/security/advisories/GHSA-5xg9-f724-hv46)). Update, or keep values out of `defaultValue` and `joinArrays` in nesting options.
 
+## Values as the key of a nesting
+
+In `$t({{name}})` the value becomes the key: it picks the text, also from another namespace (`admin:note`). If no text has that key, the value itself is resolved like a translation, so a `{{…}}` in it shows another value of the call. With `escapeValue: false` it can add options, too. Never put user input there: check it against the keys you expect first, as for any [key from outside input](../overview/api.md#keys-from-outside-input).
+
 ## Security advisories
 
 Reported vulnerabilities and the versions that fix them: [i18next's security advisories on GitHub](https://github.com/i18next/i18next/security/advisories).
