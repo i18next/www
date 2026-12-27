@@ -35,6 +35,7 @@ What each syntax is and what stops working with it: [Other formats](../misc/othe
 * **[@i18next-plugin/eslint](https://github.com/PBK-B/i18next-plugin-eslint):** the rules of `i18next-cli lint` as an ESLint plugin, by the community.
 * **[shipi18n](https://github.com/Shipi18n/shipi18n):** lints locale files (JSON, `.arb`, `.xcstrings`) in CI: missing keys, dropped placeholders, collapsed plurals; optionally an LLM-based check of the meaning.
 * **[Locale Guard](https://github.com/Mohamed-Almarag/locale-guard):** a GitHub Action and CLI that lint locale files in pull requests and git hooks: missing keys, `{{name}}` placeholders, the plural keys each language needs, untranslated text.
+* **[Locale Review](https://rayleighko.github.io/locale-review/):** compares two versions of a source JSON file with a previous translation in the browser, so reviewers can spot changed text even when the keys stay the same.
 * **[I18n Support Plus for JetBrains IDEs](https://plugins.jetbrains.com/plugin/30971-i18n-support-plus):** a community fork of I18n Support: navigation, completion, rename, extraction, missing-key checks.
 * **[i18next-hmr](https://github.com/felixmosh/i18next-hmr):** reloads translations on client and server when they change (webpack, Vite).
 * **[i18next-v4-format-converter](https://github.com/i18next/i18next-v4-format-converter):** converts old translation files to the current [i18next format](../misc/json-format.md), by CLI, in code or [in the browser](https://i18next.github.io/i18next-v4-format-converter-web/).
