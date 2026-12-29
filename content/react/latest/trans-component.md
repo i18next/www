@@ -326,7 +326,7 @@ All props are optional, but without `i18nKey` the text of the children is the ke
 * `count` (number): the value for plurals; see [Plural](#plural).
 * `context` (string): the value for [context](/translation-function/context).
 * `tOptions` (object): more options for `t()`, such as `context` or `postProcess`.
-* `parent` (node): a component to wrap the content in (set it for all with `defaultTransParent`).
+* `parent` (node): a component to wrap the content in (set it for all with `defaultTransParent`). `null` renders without a wrapper, also when `defaultTransParent` is set (15.0.0 to 18.0.5 used the default then).
 * `i18n` (object): the i18next instance, if none comes from the context.
 * `defaults` (string): the default text instead of the children (useful for ICU).
 * `values` (object): interpolation values that are not in the children.
