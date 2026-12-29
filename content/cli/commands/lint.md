@@ -12,7 +12,7 @@ npx i18next-cli lint
 
 **What it checks:**
 
-- **Hardcoded strings** *(error)*: user-facing text in JSX elements and attributes that isn't wrapped in `t()`/`<Trans>`.
+- **Hardcoded strings** *(error)*: user-facing text in JSX elements and attributes that isn't wrapped in `t()`/`<Trans>`. Since 1.101.0 also in template literals: `` alt={`Chart of ${n} items`} `` reports "Chart of" and "items".
 - **Interpolation parameters** *(error)*: mismatches between `{{placeholders}}` in a translation and the params passed to `t()` (missing or unused), also for selector calls like `t($ => $.user.greeting, { name })`. The placeholders come from the primary language's translation of the key in the namespace of the call (`useTranslation('home')`, `t('home:greeting')`, `{ ns: 'home' }`, a `keyPrefix`), every plural form included; a key without a translation, or with an empty one, is checked through its `defaultValue`, else as written, as i18next renders it (since 1.96.0). The params are read like i18next reads them (since 1.96.0): with a `replace: { … }` object its keys are the variables, `{{count}}` included, and other keys next to it are reported as unused (i18next options like `count` or `defaultValue` excepted); when a spread, a computed key or a non-literal `replace` may hold any variable, a missing one is not reported for that call. The variables of a key nested with `$t(key, { … })` come from its own options or the call's params. Toggle with `lint.checkInterpolationParams` (default: `true`). Calls of a marker function listed in `lint.ignoredFunctions` are not checked (since 1.98.0). Variables your `interpolation.defaultVariables` fills in at runtime go into `lint.defaultVariables` (e.g. `['appName']`) and are not reported as missing; a dotted placeholder like `{{user.name}}` counts when its root `user` is listed. With `extract.messageFormat: 'icu'` or `'mf2'` the arguments come from the ICU or MF2 parser (`{name}`, `{$name}`), so plurals like `one {{count} row}` are not read as `{{…}}` interpolation.
 - **ICU / MF2 messages** *(error, only with `extract.messageFormat: 'icu'` or `'mf2'`)*: every value in the translation files of all locales is parsed. The linter reports, with file, key and line (JSON files):
   - syntax errors with the parser's message, e.g. `greeting: ICU syntax error: EXPECT_ARGUMENT_CLOSING_BRACE at column 7`
@@ -34,11 +34,12 @@ npx i18next-cli lint
   - a tag with content on a `<br/>` (or another void element), which makes React throw
 
   A tag on an interpolation object (`<1>{{count}}</1>`) is fine: react-i18next renders its content. A tag on an expression (`{link}`) is not checked: its value is known only at runtime. A `<Trans>` with `components` is skipped. Only the primary language is checked; in the i18next format the placeholder check above compares the tags of the other languages with it. Configure with `lint.checkTransIndices`: `'warn'` / `true` (default), `'error'` (fails the run), `'off'` / `false`.
-- **String concatenation** *(warning by default)*: translated strings glued together with `+`, or a sentence split across multiple adjacent translations (`<Trans>` components and/or `{t()}` expressions rendered as siblings). This breaks in languages that reorder or inflect the pieces; use a single key with placeholders instead. Configure with `lint.checkConcatenation`: `'warn'` / `true` (default) reports it without failing the run, `'error'` makes it fail (exit non-zero, useful for CI), and `'off'` / `false` disables it.
+- **String concatenation** *(warning by default)*: translated strings glued together with `+` or, since 1.101.0, in a template literal, or a sentence split across multiple adjacent translations (`<Trans>` components and/or `{t()}` expressions rendered as siblings). This breaks in languages that reorder or inflect the pieces; use a single key with placeholders instead. Configure with `lint.checkConcatenation`: `'warn'` / `true` (default) reports it without failing the run, `'error'` makes it fail (exit non-zero, useful for CI), and `'off'` / `false` disables it.
 
   ```jsx
   // ⚠️ Flagged: word order can't be translated
   t('greeting') + ', ' + name
+  `${t('greeting')}, ${name}`
   <p><Trans>Hello</Trans> and <Trans>World</Trans></p>
   <p><Trans>new</Trans>{t('cat')}</p>
 
