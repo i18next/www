@@ -77,8 +77,7 @@ Sixty of the sites that run i18next, each checked in a browser except Cartier (s
   we did not retry them in a browser. Apps that load i18next only after sign-in or on deeper pages are invisible from
   the home page, and so are sites that build their translations in at build time. Those are undercounted, not counted.
 - **Automated**, so it can include the occasional false positive. The data is from November 2026. See something wrong
-  about your site? Tell us in the [i18next discussions](https://github.com/i18next/i18next/discussions) and we correct
-  it.
+  about your site? Tell us in an [issue](https://github.com/i18next/www/issues/new/choose) and we correct it.
 
 ## The full list
 
