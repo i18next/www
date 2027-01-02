@@ -292,6 +292,26 @@ i18next
 i18next.changeLanguage().then(...)
 ```
 
+#### Languages from outside input
+
+With a backend, the language you pass in with `lng`, `changeLanguage()` or `loadLanguages()` becomes part of a file path or a URL. If it can come from outside, from a query string or a route parameter for example, list your languages in [`supportedLngs`](configuration-options.md#languages-namespaces-resources) and set a `fallbackLng`. i18next then loads only the languages of the list (with `nonExplicitSupportedLngs` their variants, too): `de-AT` gives `de`, and a code that is not in the list gives the fallback language. Without the list, i18next refuses only what does not look like a language code, and a made-up `xx1` goes to your backend.
+
+In server code, also make sure that the language is a string: some frameworks turn `?lng[a]=b` into an object, and `changeLanguage()` throws on it.
+
+If your own code uses the language before i18next does, in an `import()` or a file path for example, check it there against the same list. Where you have no list, `isSafeLanguageCode(code)` (since 26.7.0) checks the shape: letters, digits, `-`, `_`, `@` and `.` (no `..`), at most 128 characters, and not `constructor`, `prototype` or `__proto__`. It does not know whether you have texts for the language.
+
+```javascript
+import { isSafeLanguageCode } from 'i18next';
+
+isSafeLanguageCode('en-US'); // -> true
+isSafeLanguageCode('xx1'); // -> true, only the shape is checked
+isSafeLanguageCode('../en'); // -> false
+```
+
+For namespaces i18next has no such list: check one from outside, as in `loadNamespaces(req.query.ns)`, against the namespaces you have.
+
+i18next-http-middleware and i18next-browser-languagedetector check only the shape of the languages they take from a request, a URL or a cookie, so set `supportedLngs` with them, too. next-i18next always has such a list. What your app passes in, i18next treats as your app's own, like its keys ([security policy](https://github.com/i18next/.github/blob/master/SECURITY.md#what-i18next-trusts)).
+
 ### language
 
 `i18next.language`
